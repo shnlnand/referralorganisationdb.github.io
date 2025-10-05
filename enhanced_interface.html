@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uniting Circle - Referral Organizations Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .header-actions {
+            position: absolute;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .controls {
+            padding: 30px;
+            background: #f8f9fa;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .btn-warning {
+            background: #f39c12;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #e67e22;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-info {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .btn-info:hover {
+            background: #138496;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            opacity: 0.9;
+        }
+
+        .data-table {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .table-header {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-inactive {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .status-pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .action-buttons .btn {
+            padding: 6px 12px;
+            font-size: 12px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 2% auto;
+            padding: 0;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 700px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-body {
+            padding: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .close {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            opacity: 0.7;
+        }
+
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            display: none;
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1100;
+            max-width: 400px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #666;
+        }
+
+        .empty-state i {
+            font-size: 4em;
+            margin-bottom: 20px;
+            color: #e9ecef;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .search-box {
+                max-width: none;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .table-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+<script src="https://sites.super.myninja.ai/_assets/ninja-daytona-script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1>🏢 Uniting Circle</h1>
+                <p>Multicultural Community Centre - Referral Organizations Management System</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-info" onclick="exportToCSV()">📊 Export CSV</button>
+                <button class="btn btn-success" onclick="refreshData()">🔄 Refresh</button>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Search organizations by name, service type, contact person, or location...">
+                <button class="btn btn-info" onclick="searchOrganizations()">Search</button>
+                <button class="btn btn-secondary" onclick="clearSearch()">Clear</button>
+            </div>
+            <button class="btn btn-primary" onclick="openAddModal()">
+                ➕ Add New Organization
+            </button>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <!-- Alert Messages -->
+            <div id="alertMessage" class="alert"></div>
+
+            <!-- Statistics -->
+            <div class="stats">
+                <div class="stat-card">
+                    <h3 id="totalOrgs">0</h3>
+                    <p>Total Organizations</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="activeOrgs">0</h3>
+                    <p>Active Organizations</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="serviceTypes">0</h3>
+                    <p>Service Types</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="languagesCount">0</h3>
+                    <p>Languages Supported</p>
+                </div>
+            </div>
+
+            <!-- Data Table -->
+            <div class="data-table">
+                <div class="table-header">
+                    <h3>Referral Organizations Directory</h3>
+                    <div>
+                        <button class="btn btn-warning" onclick="showImportModal()">📥 Import Data</button>
+                    </div>
+                </div>
+                
+                <div id="tableContainer">
+                    <div class="loading" id="loadingMessage">
+                        <div class="spinner"></div>
+                        <p>Loading organizations...</p>
+                    </div>
+                    
+                    <table id="organizationsTable" style="display: none;">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Organization Name</th>
+                                <th>Contact Person</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Service Type</th>
+                                <th>Status</th>
+                                <th>Date Added</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="organizationsTableBody">
+                            <!-- Data will be loaded here -->
+                        </tbody>
+                    </table>
+                    
+                    <div id="emptyState" class="empty-state" style="display: none;">
+                        <div style="font-size: 4em; margin-bottom: 20px;">🏢</div>
+                        <h3>No Organizations Found</h3>
+                        <p>Try adjusting your search criteria or add a new organization.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Organization Modal -->
+    <div id="organizationModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Organization</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="organizationForm">
+                    <input type="hidden" id="orgId">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="orgName">Organization Name *</label>
+                            <input type="text" id="orgName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="contactPerson">Contact Person *</label>
+                            <input type="text" id="contactPerson" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="phone">Phone *</label>
+                            <input type="tel" id="phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="address">Address *</label>
+                        <input type="text" id="address" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="suburb">Suburb *</label>
+                            <input type="text" id="suburb" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="postcode">Postcode *</label>
+                            <input type="text" id="postcode" pattern="[0-9]{4}" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="serviceType">Service Type *</label>
+                            <select id="serviceType" required>
+                                <option value="">Select Service Type</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Settlement Services">Settlement Services</option>
+                                <option value="Legal Services">Legal Services</option>
+                                <option value="Emergency Relief">Emergency Relief</option>
+                                <option value="Education Services">Education Services</option>
+                                <option value="Refugee Services">Refugee Services</option>
+                                <option value="Women's Health">Women's Health</option>
+                                <option value="Adult Education">Adult Education</option>
+                                <option value="Community Health">Community Health</option>
+                                <option value="Migrant Services">Migrant Services</option>
+                                <option value="Youth Services">Youth Services</option>
+                                <option value="Mental Health Services">Mental Health Services</option>
+                                <option value="Domestic Violence Support">Domestic Violence Support</option>
+                                <option value="Community Services">Community Services</option>
+                                <option value="Local Government Services">Local Government Services</option>
+                                <option value="Community Legal Services">Community Legal Services</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="status">Status</label>
+                            <select id="status">
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                                <option value="Pending">Pending</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="languages">Languages Spoken (comma-separated)</label>
+                        <input type="text" id="languages" placeholder="e.g., English, Arabic, Mandarin">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="specialties">Specialties</label>
+                        <input type="text" id="specialties" placeholder="e.g., Refugee health, Mental health support">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="eligibility">Eligibility Criteria</label>
+                            <input type="text" id="eligibility" placeholder="e.g., Health care card holders">
+                        </div>
+                        <div class="form-group">
+                            <label for="hours">Hours of Operation</label>
+                            <input type="text" id="hours" placeholder="e.g., Mon-Fri 9-5">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="referralMethod">Referral Method</label>
+                        <input type="text" id="referralMethod" placeholder="e.g., Direct, GP referral">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="notes">Additional Notes</label>
+                        <textarea id="notes" rows="3" placeholder="Any additional information..."></textarea>
+                    </div>
+
+                    <div style="text-align: right; margin-top: 30px;">
+                        <button type="button" class="btn btn-secondary" onclick="closeModal()" style="margin-right: 10px;">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Organization</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Modal -->
+    <div id="importModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Import Organizations Data</h2>
+                <span class="close" onclick="closeImportModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="csvFile">Select CSV File</label>
+                    <input type="file" id="csvFile" accept=".csv" class="form-control">
+                </div>
+                <div class="form-group">
+                    <label>Or paste CSV data:</label>
+                    <textarea id="csvData" rows="10" placeholder="Organization ID,Organization Name,Contact Person,Phone,Email,..."></textarea>
+                </div>
+                <div style="text-align: right; margin-top: 30px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeImportModal()" style="margin-right: 10px;">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="importData()">Import Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxOYyxqf04UkbsAl6d31OTuiIfY_4Yy8ece4oKzO7nN9f9E1Zmk9l4_wGtcPYR9QTn4/exec';
+        
+        // Global variables
+        let organizations = [];
+        let filteredOrganizations = [];
+        let isLoading = false;
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            loadOrganizations();
+            
+            // Add event listeners
+            document.getElementById('searchInput').addEventListener('keyup', function(e) {
+                if (e.key === 'Enter') {
+                    searchOrganizations();
+                }
+            });
+
+            document.getElementById('organizationForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                saveOrganization();
+            });
+
+            document.getElementById('csvFile').addEventListener('change', handleFileUpload);
+        });
+
+        // Load organizations from Google Sheets
+        async function loadOrganizations() {
+            showLoading(true);
+            
+            try {
+                // For demo purposes, using sample data
+                // In production, replace with actual API call to Google Apps Script
+                
+                // Simulate API call delay
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                // Sample data (in production, this would come from Google Sheets)
+                organizations = [
+                    {
+                        organizationid: 'ORG001',
+                        organizationname: 'NSW Health - Auburn Hospital',
+                        contactperson: 'Dr. Sarah Lim',
+                        phone: '02-9739-1111',
+                        email: 'sarah.lim@health.nsw.gov.au',
+                        address: '15 Auburn Rd, Auburn, NSW 2144',
+                        suburb: 'Auburn',
+                        postcode: '2144',
+                        servicetype: 'Healthcare',
+                        languages: 'Arabic, Mandarin, Turkish',
+                        specialties: 'Refugee health, Mental health, Women\'s health',
+                        eligibility: 'Health care card holders',
+                        hours: '24/7',
+                        referralmethod: 'Direct or GP referral',
+                        status: 'Active',
+                        dateadded: '2025-09-15',
+                        lastupdated: '2025-09-15',
+                        notes: 'Multicultural health team available'
+                    },
+                    {
+                        organizationid: 'ORG002',
+                        organizationname: 'Sydney Multicultural Services',
+                        contactperson: 'Maria Gonzalez',
+                        phone: '02-9891-2222',
+                        email: 'maria@sms.org.au',
+                        address: '45 Church St, Parramatta, NSW 2150',
+                        suburb: 'Parramatta',
+                        postcode: '2150',
+                        servicetype: 'Settlement Services',
+                        languages: 'Spanish, Arabic, Mandarin, Hindi',
+                        specialties: 'Settlement support, Employment services',
+                        eligibility: 'Recent migrants 0-5 years',
+                        hours: 'Mon-Fri 9-5',
+                        referralmethod: 'Email or phone',
+                        status: 'Active',
+                        dateadded: '2025-09-16',
+                        lastupdated: '2025-09-16',
+                        notes: 'Free services for eligible clients'
+                    },
+                    {
+                        organizationid: 'ORG003',
+                        organizationname: 'Legal Aid NSW',
+                        contactperson: 'John Thompson',
+                        phone: '1300-888-529',
+                        email: 'john.thompson@legalaid.nsw.gov.au',
+                        address: '160 Marsden St, Parramatta, NSW 2150',
+                        suburb: 'Parramatta',
+                        postcode: '2150',
+                        servicetype: 'Legal Services',
+                        languages: 'Multiple via interpreters',
+                        specialties: 'Family law, Immigration, Civil matters',
+                        eligibility: 'Means tested',
+                        hours: 'Mon-Fri 9-5',
+                        referralmethod: 'Appointment required',
+                        status: 'Active',
+                        dateadded: '2025-09-17',
+                        lastupdated: '2025-09-17',
+                        notes: 'Interpreter services available'
+                    }
+                ];
+                
+                filteredOrganizations = [...organizations];
+                renderTable();
+                updateStatistics();
+                showAlert('Organizations loaded successfully!', 'success');
+                
+            } catch (error) {
+                console.error('Error loading organizations:', error);
+                showAlert('Error loading organizations. Please try again.', 'danger');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Render organizations table
+        function renderTable() {
+            const tbody = document.getElementById('organizationsTableBody');
+            const emptyState = document.getElementById('emptyState');
+            const table = document.getElementById('organizationsTable');
+            
+            if (filteredOrganizations.length === 0) {
+                tbody.innerHTML = '';
+                table.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            table.style.display = 'table';
+            
+            tbody.innerHTML = filteredOrganizations.map(org => `
+                <tr>
+                    <td>${org.organizationid}</td>
+                    <td><strong>${org.organizationname}</strong></td>
+                    <td>${org.contactperson}</td>
+                    <td>${org.phone}</td>
+                    <td><a href="mailto:${org.email}">${org.email}</a></td>
+                    <td><span class="status-badge" style="background: #e3f2fd; color: #1976d2;">${org.servicetype}</span></td>
+                    <td><span class="status-badge status-${org.status.toLowerCase()}">${org.status}</span></td>
+                    <td>${new Date(org.dateadded).toLocaleDateString()}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-warning btn-sm" onclick="editOrganization('${org.organizationid}')" title="Edit">
+                                ✏️
+                            </button>
+                            <button class="btn btn-danger btn-sm" onclick="deleteOrganization('${org.organizationid}')" title="Delete">
+                                🗑️
+                            </button>
+                            <button class="btn btn-info btn-sm" onclick="viewOrganization('${org.organizationid}')" title="View Details">
+                                👁️
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Update statistics
+        function updateStatistics() {
+            document.getElementById('totalOrgs').textContent = organizations.length;
+            document.getElementById('activeOrgs').textContent = organizations.filter(org => org.status === 'Active').length;
+            
+            const serviceTypes = new Set(organizations.map(org => org.servicetype));
+            document.getElementById('serviceTypes').textContent = serviceTypes.size;
+            
+            const languages = new Set(organizations.flatMap(org => 
+                org.languages ? org.languages.split(',').map(l => l.trim()) : []
+            ));
+            document.getElementById('languagesCount').textContent = languages.size;
+        }
+
+        // Search organizations
+        function searchOrganizations() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            
+            if (searchTerm === '') {
+                filteredOrganizations = [...organizations];
+            } else {
+                filteredOrganizations = organizations.filter(org => 
+                    org.organizationname.toLowerCase().includes(searchTerm) ||
+                    org.servicetype.toLowerCase().includes(searchTerm) ||
+                    org.contactperson.toLowerCase().includes(searchTerm) ||
+                    org.address.toLowerCase().includes(searchTerm) ||
+                    org.suburb.toLowerCase().includes(searchTerm) ||
+                    (org.languages && org.languages.toLowerCase().includes(searchTerm)) ||
+                    (org.specialties && org.specialties.toLowerCase().includes(searchTerm))
+                );
+            }
+            
+            renderTable();
+        }
+
+        // Clear search
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            filteredOrganizations = [...organizations];
+            renderTable();
+        }
+
+        // Open add modal
+        function openAddModal() {
+            document.getElementById('modalTitle').textContent = 'Add New Organization';
+            document.getElementById('organizationForm').reset();
+            document.getElementById('orgId').value = '';
+            document.getElementById('organizationModal').style.display = 'block';
+        }
+
+        // Edit organization
+        function editOrganization(id) {
+            const org = organizations.find(o => o.organizationid === id);
+            if (!org) return;
+            
+            document.getElementById('modalTitle').textContent = 'Edit Organization';
+            document.getElementById('orgId').value = org.organizationid;
+            document.getElementById('orgName').value = org.organizationname;
+            document.getElementById('contactPerson').value = org.contactperson;
+            document.getElementById('phone').value = org.phone;
+            document.getElementById('email').value = org.email;
+            document.getElementById('address').value = org.address;
+            document.getElementById('suburb').value = org.suburb;
+            document.getElementById('postcode').value = org.postcode;
+            document.getElementById('serviceType').value = org.servicetype;
+            document.getElementById('languages').value = org.languages || '';
+            document.getElementById('specialties').value = org.specialties || '';
+            document.getElementById('eligibility').value = org.eligibility || '';
+            document.getElementById('hours').value = org.hours || '';
+            document.getElementById('referralMethod').value = org.referralmethod || '';
+            document.getElementById('status').value = org.status;
+            document.getElementById('notes').value = org.notes || '';
+            
+            document.getElementById('organizationModal').style.display = 'block';
+        }
+
+        // View organization details
+        function viewOrganization(id) {
+            const org = organizations.find(o => o.organizationid === id);
+            if (!org) return;
+            
+            // Create a detailed view modal or redirect to details page
+            alert(`Organization Details:\n\n` +
+                  `Name: ${org.organizationname}\n` +
+                  `Contact: ${org.contactperson}\n` +
+                  `Phone: ${org.phone}\n` +
+                  `Email: ${org.email}\n` +
+                  `Address: ${org.address}\n` +
+                  `Service Type: ${org.servicetype}\n` +
+                  `Languages: ${org.languages || 'N/A'}\n` +
+                  `Specialties: ${org.specialties || 'N/A'}\n` +
+                  `Status: ${org.status}`);
+        }
+
+        // Delete organization
+        async function deleteOrganization(id) {
+            if (confirm('Are you sure you want to delete this organization? This action cannot be undone.')) {
+                showLoading(true);
+                
+                try {
+                    // In production, this would be an API call to Google Apps Script
+                    organizations = organizations.filter(org => org.organizationid !== id);
+                    filteredOrganizations = [...organizations];
+                    renderTable();
+                    updateStatistics();
+                    showAlert('Organization deleted successfully!', 'success');
+                } catch (error) {
+                    console.error('Error deleting organization:', error);
+                    showAlert('Error deleting organization.', 'danger');
+                } finally {
+                    showLoading(false);
+                }
+            }
+        }
+
+        // Save organization
+        async function saveOrganization() {
+            const orgId = document.getElementById('orgId').value;
+            
+            const orgData = {
+                organizationid: orgId,
+                organizationname: document.getElementById('orgName').value,
+                contactperson: document.getElementById('contactPerson').value,
+                phone: document.getElementById('phone').value,
+                email: document.getElementById('email').value,
+                address: document.getElementById('address').value,
+                suburb: document.getElementById('suburb').value,
+                postcode: document.getElementById('postcode').value,
+                servicetype: document.getElementById('serviceType').value,
+                languages: document.getElementById('languages').value,
+                specialties: document.getElementById('specialties').value,
+                eligibility: document.getElementById('eligibility').value,
+                hours: document.getElementById('hours').value,
+                referralmethod: document.getElementById('referralMethod').value,
+                status: document.getElementById('status').value,
+                notes: document.getElementById('notes').value
+            };
+            
+            showLoading(true);
+            
+            try {
+                if (orgId) {
+                    // Update existing organization
+                    const index = organizations.findIndex(org => org.organizationid === orgId);
+                    if (index !== -1) {
+                        orgData.lastupdated = new Date().toISOString().split('T')[0];
+                        organizations[index] = orgData;
+                        showAlert('Organization updated successfully!', 'success');
+                    }
+                } else {
+                    // Add new organization
+                    orgData.organizationid = 'ORG' + String(organizations.length + 1).padStart(3, '0');
+                    orgData.dateadded = new Date().toISOString().split('T')[0];
+                    orgData.lastupdated = orgData.dateadded;
+                    organizations.push(orgData);
+                    showAlert('Organization added successfully!', 'success');
+                }
+                
+                filteredOrganizations = [...organizations];
+                renderTable();
+                updateStatistics();
+                closeModal();
+                
+            } catch (error) {
+                console.error('Error saving organization:', error);
+                showAlert('Error saving organization.', 'danger');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Import data functions
+        function showImportModal() {
+            document.getElementById('importModal').style.display = 'block';
+        }
+
+        function closeImportModal() {
+            document.getElementById('importModal').style.display = 'none';
+            document.getElementById('csvFile').value = '';
+            document.getElementById('csvData').value = '';
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('csvData').value = e.target.result;
+                };
+                reader.readAsText(file);
+            }
+        }
+
+        function importData() {
+            const csvData = document.getElementById('csvData').value;
+            if (!csvData.trim()) {
+                showAlert('Please provide CSV data to import.', 'danger');
+                return;
+            }
+            
+            // Parse CSV data (simplified implementation)
+            const lines = csvData.split('\n');
+            const headers = lines[0].split(',').map(h => h.trim());
+            
+            for (let i = 1; i < lines.length; i++) {
+                if (lines[i].trim()) {
+                    const values = lines[i].split(',').map(v => v.trim());
+                    const orgData = {};
+                    headers.forEach((header, index) => {
+                        orgData[header.toLowerCase().replace(/\s+/g, '')] = values[index] || '';
+                    });
+                    
+                    // Add to organizations array
+                    orgData.organizationid = 'ORG' + String(organizations.length + 1).padStart(3, '0');
+                    orgData.dateadded = new Date().toISOString().split('T')[0];
+                    orgData.lastupdated = orgData.dateadded;
+                    organizations.push(orgData);
+                }
+            }
+            
+            filteredOrganizations = [...organizations];
+            renderTable();
+            updateStatistics();
+            closeImportModal();
+            showAlert('Data imported successfully!', 'success');
+        }
+
+        // Export to CSV
+        function exportToCSV() {
+            const headers = ['Organization ID', 'Organization Name', 'Contact Person', 'Phone', 'Email', 'Address', 'Suburb', 'Postcode', 'Service Type', 'Languages', 'Specialties', 'Eligibility', 'Hours', 'Referral Method', 'Status', 'Date Added', 'Last Updated', 'Notes'];
+            
+            let csv = headers.join(',') + '\n';
+            
+            organizations.forEach(org => {
+                const row = [
+                    org.organizationid,
+                    org.organizationname,
+                    org.contactperson,
+                    org.phone,
+                    org.email,
+                    org.address,
+                    org.suburb,
+                    org.postcode,
+                    org.servicetype,
+                    org.languages || '',
+                    org.specialties || '',
+                    org.eligibility || '',
+                    org.hours || '',
+                    org.referralmethod || '',
+                    org.status,
+                    org.dateadded,
+                    org.lastupdated,
+                    org.notes || ''
+                ].map(field => `"${field.toString().replace(/"/g, '""')}"`).join(',');
+                
+                csv += row + '\n';
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'uniting_circle_organizations.csv';
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Refresh data
+        function refreshData() {
+            loadOrganizations();
+        }
+
+        // Utility functions
+        function showLoading(show) {
+            const loading = document.getElementById('loadingMessage');
+            const table = document.getElementById('organizationsTable');
+            
+            if (show) {
+                loading.style.display = 'block';
+                table.style.display = 'none';
+            } else {
+                loading.style.display = 'none';
+                table.style.display = 'table';
+            }
+        }
+
+        function showAlert(message, type) {
+            const alert = document.getElementById('alertMessage');
+            alert.textContent = message;
+            alert.className = `alert alert-${type}`;
+            alert.style.display = 'block';
+            
+            setTimeout(() => {
+                alert.style.display = 'none';
+            }, 5000);
+        }
+
+        // Modal functions
+        function closeModal() {
+            document.getElementById('organizationModal').style.display = 'none';
+            document.getElementById('organizationForm').reset();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('organizationModal');
+            const importModal = document.getElementById('importModal');
+            
+            if (event.target === modal) {
+                closeModal();
+            } else if (event.target === importModal) {
+                closeImportModal();
+            }
+        }
+    </script>
+</body>
+</html>
